@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wound Scanner - HealthGuard.ai</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">HealthGuard.ai</div>
+            <ul>
+                <li><a href="#home" data-i18n="nav_home">Home</a></li>
+<li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+<li><a href="nearby-hospitals.html" data-i18n="nav_nearby_hospitals">Nearby Hospitals</a></li>
+<li><a href="appointment.html" data-i18n="nav_appointment">Book Appointment</a></li>
+<li><a href="symptom-checker.html" data-i18n="nav_symptom_checker">Symptom Checker</a></li>
+<li><a href="medicine-reminder.html" data-i18n="nav_medicine_reminder">Medicine Reminder</a></li>
+<li><a href="wound-scanner.html" data-i18n="nav_wound_scanner">Wound Scanner</a></li>
+<li><a href="about.html" data-i18n="nav_about">About</a></li>
+<li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+
+
+            </ul>
+            <button id="theme-toggle">🌙</button>
+            <button id="language-switcher" class="language-switcher-btn">🌐</button>
+            <a href="login.html" class="login-btn" data-i18n="login">Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Wound Scanner</h1>
+        <p>Upload a photo of a wound or skin injury for AI-powered analysis. Get insights on wound type, infection risk, and treatment recommendations.</p>
+
+        <div class="wound-scanner">
+            <div class="upload-section">
+                <h2>Upload Wound Image</h2>
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">📷</div>
+                    <p>Click to upload or drag and drop</p>
+                    <p>Supported formats: JPG, PNG</p>
+                    <p>Ensure good lighting and clear focus</p>
+                    <input type="file" id="wound-file" accept="image/*" style="display: none;">
+                </div>
+                <button id="analyze-btn" class="btn primary" style="display: none;">Analyze Wound</button>
+            </div>
+
+            <div id="results-section" style="display: none;">
+                <h2>Analysis Results</h2>
+                <div id="analysis-results">
+                    <!-- Analysis results will appear here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="disclaimer-section">
+            <div class="disclaimer">
+                <h2>⚠️ Medical Disclaimer</h2>
+                <p><strong>This tool is for informational purposes only and should not replace professional medical advice, diagnosis, or treatment.</strong></p>
+                <ul>
+                    <li>Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</li>
+                    <li>Never disregard professional medical advice or delay in seeking it because of information you have read here.</li>
+                    <li>If you have a serious wound, severe pain, signs of infection, or are experiencing a medical emergency, seek immediate medical attention.</li>
+                    <li>This AI analysis is not a substitute for professional wound care or medical diagnosis.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <h2>Photography Tips for Better Analysis</h2>
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <div class="tip-icon">💡</div>
+                    <h3>Good Lighting</h3>
+                    <p>Use natural light or bright indoor lighting. Avoid shadows and glare.</p>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">📏</div>
+                    <h3>Proper Distance</h3>
+                    <p>Hold camera 6-12 inches away for clear, detailed images.</p>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">🎯</div>
+                    <h3>Focus & Stability</h3>
+                    <p>Ensure the wound is in focus and hold the camera steady.</p>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">🧼</div>
+                    <h3>Clean Area</h3>
+                    <p>Gently clean the area before photographing if safe to do so.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HealthGuard.ai. All rights reserved.</p>
+        <p><em>This is not a substitute for professional medical advice.</em></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Wound scanner functionality
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('wound-file');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const resultsSection = document.getElementById('results-section');
+        const analysisResults = document.getElementById('analysis-results');
+
+        let selectedFile = null;
+
+        // Upload area click
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('drag-over');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('drag-over');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileSelect(files[0]);
+            }
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            selectedFile = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                uploadArea.innerHTML = `
+                    <img src="${e.target.result}" alt="Selected wound image" style="max-width: 200px; max-height: 200px; border-radius: 0.5rem; margin-bottom: 1rem;">
+                    <p>File selected: ${file.name}</p>
+                    <p>Click to change image</p>
+                `;
+                analyzeBtn.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Analyze wound
+        analyzeBtn.addEventListener('click', () => {
+            if (!selectedFile) {
+                alert('Please select an image first.');
+                return;
+            }
+
+            // Simulate AI analysis
+            analyzeBtn.textContent = 'Analyzing...';
+            analyzeBtn.disabled = true;
+
+            setTimeout(() => {
+                // Mock AI analysis results - in real app, this would use computer vision API
+                const mockResults = generateMockAnalysis();
+
+                displayAnalysisResults(mockResults);
+                analyzeBtn.textContent = 'Analyze Wound';
+                analyzeBtn.disabled = false;
+            }, 3000);
+        });
+
+        function generateMockAnalysis() {
+            const woundTypes = ['Cut/Laceration', 'Abrasion', 'Puncture', 'Burn', 'Blister', 'Bruise'];
+            const severities = ['Minor', 'Moderate', 'Severe'];
+            const infectionRisks = ['Low', 'Medium', 'High'];
+
+            return {
+                woundType: woundTypes[Math.floor(Math.random() * woundTypes.length)],
+                severity: severities[Math.floor(Math.random() * severities.length)],
+                infectionRisk: infectionRisks[Math.floor(Math.random() * infectionRisks.length)],
+                size: `${(Math.random() * 5 + 0.5).toFixed(1)} cm`,
+                recommendations: getRecommendations()
+            };
+        }
+
+        function getRecommendations() {
+            return {
+                cleaning: [
+                    'Clean with mild soap and water',
+                    'Apply antiseptic solution',
+                    'Pat dry gently with clean cloth'
+                ],
+                dressing: [
+                    'Apply sterile bandage',
+                    'Change dressing daily or if wet',
+                    'Keep wound covered and protected'
+                ],
+                care: [
+                    'Keep area elevated if possible',
+                    'Avoid touching wound with dirty hands',
+                    'Monitor for signs of infection'
+                ],
+                warningSigns: [
+                    'Increased redness, swelling, or warmth',
+                    'Pus or unusual discharge',
+                    'Fever or chills',
+                    'Increased pain or red streaks',
+                    'Wound not healing within 2 weeks'
+                ],
+                whenToSeeDoctor: [
+                    'Wound is deep or won\'t stop bleeding',
+                    'Signs of infection appear',
+                    'Wound is on face, near eyes, or over a joint',
+                    'You have diabetes, poor circulation, or weakened immune system',
+                    'Wound caused by animal bite or dirty object'
+                ]
+            };
+        }
+
+        function displayAnalysisResults(results) {
+            analysisResults.innerHTML = `
+                <div class="analysis-summary">
+                    <div class="summary-card">
+                        <h3>Wound Assessment</h3>
+                        <div class="assessment-grid">
+                            <div class="assessment-item">
+                                <span class="label">Type:</span>
+                                <span class="value">${results.woundType}</span>
+                            </div>
+                            <div class="assessment-item">
+                                <span class="label">Severity:</span>
+                                <span class="value severity-${results.severity.toLowerCase()}">${results.severity}</span>
+                            </div>
+                            <div class="assessment-item">
+                                <span class="label">Infection Risk:</span>
+                                <span class="value risk-${results.infectionRisk.toLowerCase()}">${results.infectionRisk}</span>
+                            </div>
+                            <div class="assessment-item">
+                                <span class="label">Estimated Size:</span>
+                                <span class="value">${results.size}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="treatment-section">
+                    <h3>Recommended Treatment</h3>
+
+                    <div class="treatment-category">
+                        <h4>🧼 Cleaning Instructions</h4>
+                        <ul>
+                            ${results.recommendations.cleaning.map(step => `<li>${step}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="treatment-category">
+                        <h4>🏥 Dressing Care</h4>
+                        <ul>
+                            ${results.recommendations.dressing.map(step => `<li>${step}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="treatment-category">
+                        <h4>💊 General Care</h4>
+                        <ul>
+                            ${results.recommendations.care.map(step => `<li>${step}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="warning-section">
+                    <h3>⚠️ Warning Signs of Infection</h3>
+                    <p>If you notice any of these signs, seek medical attention immediately:</p>
+                    <ul class="warning-list">
+                        ${results.recommendations.warningSigns.map(sign => `<li>${sign}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="doctor-advice">
+                    <h3>👨‍⚕️ When to See a Doctor</h3>
+                    <p>Consult a healthcare professional if:</p>
+                    <ul>
+                        ${results.recommendations.whenToSeeDoctor.map(reason => `<li>${reason}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn secondary" onclick="saveToHistory()">Save to Health History</button>
+                    <button class="btn primary" onclick="findNearbyDoctor()">Find Nearby Doctor</button>
+                </div>
+            `;
+            resultsSection.style.display = 'block';
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function saveToHistory() {
+            alert('Analysis saved to your health history!');
+        }
+
+        function findNearbyDoctor() {
+            window.location.href = 'nearby-hospitals.html';
+        }
+    </script>
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

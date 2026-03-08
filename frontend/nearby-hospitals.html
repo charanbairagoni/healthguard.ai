@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nearby Hospitals - HealthGuard.ai</title>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">HealthGuard.ai</div>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="dashboard.html">Dashboard</a></li>
+<li><a href="nearby-hospitals.html" data-i18n="nav_nearby_hospitals">Nearby Hospitals</a></li>
+<li><a href="appointment.html">Book Appointment</a></li>
+<li><a href="symptom-checker.html">Symptom Checker</a></li>
+<li><a href="medicine-reminder.html">Medicine Reminder</a></li>
+<li><a href="nearby-hospitals.html">Nearby Hospitals</a></li>
+<li><a href="/yoga">Yoga Recommendations</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+<button id="theme-toggle">🌙</button>
+<a href="login.html" class="login-btn">Login</a>
+
+</nav>
+</header>
+
+<main class="container">
+
+<div class="hospital-finder">
+
+<h1>🏥 Find Nearby Hospitals</h1>
+<p>Find hospitals near you with ratings, contact information, and directions.</p>
+
+
+<div class="search-filters">
+
+<div class="filter-group">
+<label>State</label>
+
+<select id="state-select">
+<option value="">Select State</option>
+<option value="andhra-pradesh">Andhra Pradesh</option>
+<option value="karnataka">Karnataka</option>
+<option value="kerala">Kerala</option>
+<option value="tamil-nadu">Tamil Nadu</option>
+<option value="telangana">Telangana</option>
+<option value="maharashtra">Maharashtra</option>
+<option value="gujarat">Gujarat</option>
+<option value="rajasthan">Rajasthan</option>
+<option value="delhi">Delhi</option>
+<option value="uttar-pradesh">Uttar Pradesh</option>
+<option value="west-bengal">West Bengal</option>
+<option value="punjab">Punjab</option>
+<option value="haryana">Haryana</option>
+<option value="madhya-pradesh">Madhya Pradesh</option>
+</select>
+</div>
+
+
+<div class="filter-group">
+<label>District / City</label>
+
+<select id="district-select" disabled>
+<option value="">Select District</option>
+</select>
+</div>
+
+
+<div class="filter-group">
+<label>Specialization</label>
+
+<select id="specialization-select">
+<option value="">All Specializations</option>
+<option value="cardiology">Cardiology</option>
+<option value="neurology">Neurology</option>
+<option value="orthopedics">Orthopedics</option>
+<option value="oncology">Oncology</option>
+<option value="pediatrics">Pediatrics</option>
+<option value="gynecology">Gynecology</option>
+<option value="dermatology">Dermatology</option>
+<option value="ophthalmology">Ophthalmology</option>
+<option value="ent">ENT</option>
+<option value="dentistry">Dentistry</option>
+<option value="psychiatry">Psychiatry</option>
+<option value="urology">Urology</option>
+<option value="nephrology">Nephrology</option>
+<option value="gastroenterology">Gastroenterology</option>
+<option value="endocrinology">Endocrinology</option>
+<option value="pulmonology">Pulmonology</option>
+<option value="emergency">Emergency Medicine</option>
+<option value="general">General Medicine</option>
+</select>
+</div>
+
+
+<div class="filter-group">
+<label>Hospital</label>
+
+<select id="hospital-select" disabled>
+<option value="">Select Hospital</option>
+</select>
+
+</div>
+
+<div class="filter-group">
+<label for="search-radius">Search Radius</label>
+<select id="search-radius" class="form-select">
+<option value="5">Within 5 km</option>
+<option value="10" selected>Within 10 km</option>
+<option value="25">Within 25 km</option>
+<option value="50">Within 50 km</option>
+<option value="100">Within 100 km</option>
+</select>
+</div>
+
+</div>
+
+
+<div class="search-actions">
+
+<button id="search-btn" class="btn primary">
+🔍 Search Hospitals
+</button>
+
+<button id="current-location-btn" class="btn secondary">
+📍 Use Current Location
+</button>
+
+<button id="clear-filters-btn" class="btn outline">
+🗑️ Clear Filters
+</button>
+
+</div>
+
+
+
+<div id="loading-indicator" class="loading-indicator" style="display: none;">
+<div class="spinner"></div>
+<p>Finding hospitals...</p>
+</div>
+
+<div id="results-section" class="results-section" style="display: none;">
+<div class="results-header">
+<h2>Hospitals Found (<span id="results-count">0</span>)</h2>
+<div class="sort-options">
+<label>Sort by:</label>
+<select id="sort-select">
+<option value="distance">Distance</option>
+<option value="rating">Rating</option>
+<option value="name">Name</option>
+</select>
+</div>
+</div>
+
+<div id="hospitals-list" class="hospitals-list">
+<!-- Hospital cards will be populated here -->
+</div>
+</div>
+
+<div id="no-results" class="no-results" style="display: none;">
+<div class="icon">🔍</div>
+<h3>No hospitals found</h3>
+<p>Try adjusting your search criteria or search radius.</p>
+</div>
+
+</div>
+
+</main>
+
+
+<footer>
+
+<p>© 2026 HealthGuard.ai</p>
+<p><em>This is not a substitute for medical advice.</em></p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

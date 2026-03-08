@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription Reader - HealthGuard.ai</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">HealthGuard.ai</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="symptom-checker.html">Symptom Checker</a></li>
+                <li><a href="medicine-reminder.html">Medicine Reminder</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <button id="theme-toggle">🌙</button>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Prescription Reader</h1>
+        <p>Upload a photo of your prescription to automatically extract medicine details and add them to your reminder system.</p>
+
+        <div class="prescription-reader">
+            <div class="upload-section">
+                <h2>Upload Prescription</h2>
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">📷</div>
+                    <p>Click to upload or drag and drop</p>
+                    <p>Supported formats: JPG, PNG, PDF</p>
+                    <input type="file" id="prescription-file" accept="image/*,.pdf" style="display: none;">
+                </div>
+                <button id="analyze-btn" class="btn primary" style="display: none;">Analyze Prescription</button>
+            </div>
+
+            <div id="results-section" style="display: none;">
+                <h2>Extracted Information</h2>
+                <div id="extracted-data">
+                    <!-- Extracted data will appear here -->
+                </div>
+                <button id="add-to-reminder" class="btn secondary">Add to Medicine Reminder</button>
+            </div>
+        </div>
+
+        <div class="tips-section">
+            <h2>Tips for Better Results</h2>
+            <ul>
+                <li>Ensure the prescription is well-lit and in focus</li>
+                <li>Hold the camera steady and avoid blurry images</li>
+                <li>Make sure all text is clearly visible</li>
+                <li>Remove any obstructions like fingers or reflections</li>
+                <li>Supported languages: English</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HealthGuard.ai. All rights reserved.</p>
+        <p><em>This is not a substitute for professional medical advice.</em></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Prescription reader functionality
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('prescription-file');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const resultsSection = document.getElementById('results-section');
+        const extractedData = document.getElementById('extracted-data');
+        const addToReminderBtn = document.getElementById('add-to-reminder');
+
+        let selectedFile = null;
+
+        // Upload area click
+        uploadArea.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('drag-over');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('drag-over');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileSelect(files[0]);
+            }
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            selectedFile = file;
+            uploadArea.innerHTML = `
+                <div class="upload-icon">📄</div>
+                <p>File selected: ${file.name}</p>
+                <p>Click to change file</p>
+            `;
+            analyzeBtn.style.display = 'block';
+        }
+
+        // Analyze prescription
+        analyzeBtn.addEventListener('click', () => {
+            if (!selectedFile) {
+                alert('Please select a file first.');
+                return;
+            }
+
+            // Simulate OCR processing
+            analyzeBtn.textContent = 'Analyzing...';
+            analyzeBtn.disabled = true;
+
+            setTimeout(() => {
+                // Mock extracted data - in real app, this would use OCR API
+                const mockData = {
+                    medicines: [
+                        { name: 'Amoxicillin', dosage: '500mg', frequency: '3 times daily', duration: '7 days' },
+                        { name: 'Ibuprofen', dosage: '400mg', frequency: 'as needed', duration: 'as needed' }
+                    ],
+                    doctor: 'Dr. John Smith',
+                    date: '2026-03-06'
+                };
+
+                displayExtractedData(mockData);
+                analyzeBtn.textContent = 'Analyze Prescription';
+                analyzeBtn.disabled = false;
+            }, 2000);
+        });
+
+        function displayExtractedData(data) {
+            extractedData.innerHTML = `
+                <div class="extracted-info">
+                    <h3>Doctor: ${data.doctor}</h3>
+                    <p>Date: ${data.date}</p>
+                    <h3>Medicines:</h3>
+                    <ul>
+                        ${data.medicines.map(med => `
+                            <li>
+                                <strong>${med.name}</strong> - ${med.dosage}, ${med.frequency}
+                                ${med.duration ? `(for ${med.duration})` : ''}
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+            `;
+            resultsSection.style.display = 'block';
+        }
+
+        // Add to medicine reminder
+        addToReminderBtn.addEventListener('click', () => {
+            // In a real app, this would add to the medicine reminder system
+            alert('Medicines added to your reminder system!');
+            // Redirect to medicine reminder page
+            window.location.href = 'medicine-reminder.html';
+        });
+    </script>
+</body>
+</html>

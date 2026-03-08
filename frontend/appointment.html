@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - HealthGuard.ai</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">HealthGuard.ai</div>
+            <ul>
+                <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+<li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+<li><a href="nearby-hospitals.html" data-i18n="nav_nearby_hospitals">Nearby Hospitals</a></li>
+<li><a href="appointment.html" data-i18n="nav_appointment">Book Appointment</a></li>
+<li><a href="symptom-checker.html" data-i18n="nav_symptom_checker">Symptom Checker</a></li>
+<li><a href="medicine-reminder.html" data-i18n="nav_medicine_reminder">Medicine Reminder</a></li>
+<li><a href="wound-scanner.html" data-i18n="nav_wound_scanner">Wound Scanner</a></li>
+<li><a href="about.html" data-i18n="nav_about">About</a></li>
+<li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+
+
+            </ul>
+            <button id="theme-toggle">🌙</button>
+            <button id="language-switcher" class="language-switcher-btn">🌐</button>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <main class="appointment-page">
+        <div class="container">
+            <h1>Book an Appointment</h1>
+            <div id="appointment-form" class="appointment-form">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <select id="state" required>
+                            <option value="">Select State</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="district">District</label>
+                        <select id="district" required disabled>
+                            <option value="">Select District</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hospital">Hospital</label>
+                        <select id="hospital" required disabled>
+                            <option value="">Select Hospital</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="doctor">Doctor</label>
+                        <select id="doctor" required disabled>
+                            <option value="">Select Doctor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Appointment Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Appointment Time</label>
+                        <input type="time" id="time" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Book Appointment</button>
+                </form>
+            </div>
+
+            <div id="confirmation" class="confirmation" style="display: none;">
+                <h2>Appointment Booked Successfully!</h2>
+                <div id="appointment-details"></div>
+                <button onclick="resetForm()" class="btn-secondary">Book Another Appointment</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Mock data
+        const data = {
+            states: ['Maharashtra', 'Karnataka', 'Tamil Nadu', 'Delhi', 'Uttar Pradesh'],
+            districts: {
+                'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Thane'],
+                'Karnataka': ['Bangalore', 'Mysore', 'Mangalore', 'Hubli'],
+                'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai', 'Tiruchirappalli'],
+                'Delhi': ['New Delhi', 'North Delhi', 'South Delhi', 'East Delhi'],
+                'Uttar Pradesh': ['Lucknow', 'Kanpur', 'Agra', 'Varanasi']
+            },
+            hospitals: {
+                'Mumbai': ['Lilavati Hospital', 'Kokilaben Dhirubhai Ambani Hospital', 'Jaslok Hospital'],
+                'Pune': ['Ruby Hall Clinic', 'Sahyadri Hospital', 'Deenanath Mangeshkar Hospital'],
+                'Nagpur': ['Orange City Hospital', 'Kingsway Hospital', 'Care Hospital'],
+                'Thane': ['Jupiter Hospital', 'Hiranandani Hospital', 'Thane Civil Hospital'],
+                'Bangalore': ['Manipal Hospital', 'Apollo Hospital', 'Fortis Hospital'],
+                'Mysore': ['Columbia Asia Hospital', 'K R Hospital', 'JSS Hospital'],
+                'Mangalore': ['KMC Hospital', 'Unity Health Complex', 'A J Hospital'],
+                'Hubli': ['HCG NMR Cancer Centre', 'Sanjay Gandhi Hospital', 'SDMHospital'],
+                'Chennai': ['Apollo Hospitals', 'Global Health City', 'MIOT International'],
+                'Coimbatore': ['G Kuppuswamy Naidu Memorial Hospital', 'PSG Hospitals', 'Sri Ramakrishna Hospital'],
+                'Madurai': ['Meenakshi Mission Hospital', 'Apollo Speciality Hospital', 'Velammal Medical College Hospital'],
+                'Tiruchirappalli': ['Kauvery Hospital', 'G V N Hospital', 'Dhanalakshmi Srinivasan Medical College'],
+                'New Delhi': ['All India Institute of Medical Sciences', 'Max Super Speciality Hospital', 'Fortis Escorts Heart Institute'],
+                'North Delhi': ['Rajiv Gandhi Cancer Institute', 'Batra Hospital', 'Sir Ganga Ram Hospital'],
+                'South Delhi': ['Indraprastha Apollo Hospital', 'Medanta - The Medicity', 'BLK Super Speciality Hospital'],
+                'East Delhi': ['Pushpawati Singhania Research Institute', 'Max Hospital', 'Primus Super Speciality Hospital'],
+                'Lucknow': ['Sahara Hospital', 'Medanta Lucknow', 'Apollo Medics Super Speciality Hospital'],
+                'Kanpur': ['Rama Medical College Hospital', 'Regency Hospital', 'Apollo Spectra Hospitals'],
+                'Agra': ['Pushpanjali Hospital', 'Sarvodaya Hospital', 'Global Rainbow Healthcare'],
+                'Varanasi': ['Heritage Hospitals', 'Varanasi Hospital', 'Sir Sunder Lal Hospital']
+            },
+            doctors: {
+                'Lilavati Hospital': ['Dr. Rajesh Sharma (Cardiology)', 'Dr. Priya Patel (Neurology)', 'Dr. Amit Kumar (Orthopedics)'],
+                'Kokilaben Dhirubhai Ambani Hospital': ['Dr. Sunita Rao (Oncology)', 'Dr. Vikram Singh (Pediatrics)', 'Dr. Meera Joshi (Gynecology)'],
+                'Jaslok Hospital': ['Dr. Anil Gupta (Urology)', 'Dr. Kavita Desai (Dermatology)', 'Dr. Ramesh Iyer (Psychiatry)'],
+                'Ruby Hall Clinic': ['Dr. Suresh Nair (Endocrinology)', 'Dr. Pooja Reddy (Ophthalmology)', 'Dr. Manoj Tiwari (ENT)'],
+                'Sahyadri Hospital': ['Dr. Aruna Kulkarni (Radiology)', 'Dr. Vijay Hegde (Surgery)', 'Dr. Nandini Shah (Internal Medicine)'],
+                'Deenanath Mangeshkar Hospital': ['Dr. Prakash Kulkarni (Nephrology)', 'Dr. Shalini Rao (Pulmonology)', 'Dr. Rohit Jain (Rheumatology)'],
+                'Orange City Hospital': ['Dr. Deepak Agrawal (Gastroenterology)', 'Dr. Neha Singh (Pathology)', 'Dr. Karan Mehta (Emergency Medicine)'],
+                'Kingsway Hospital': ['Dr. Rajendra Prasad (Sports Medicine)', 'Dr. Anjali Sharma (Trauma Surgery)', 'Dr. Vikrant Gupta (Vascular Surgery)'],
+                'Care Hospital': ['Dr. Madhavi Lall (Critical Care)', 'Dr. Sanjay Kumar (Palliative Care)', 'Dr. Ritu Agarwal (Addiction Medicine)'],
+                'Jupiter Hospital': ['Dr. Pradeep Bhosale (Family Medicine)', 'Dr. Sneha Deshmukh (Anesthesiology)', 'Dr. Abhay Kulkarni (Plastic Surgery)'],
+                'Hiranandani Hospital': ['Dr. Rohini Sharma (Obstetrics)', 'Dr. Mahesh Joshi (Infectious Disease)', 'Dr. Kiran Rao (Thoracic Surgery)'],
+                'Thane Civil Hospital': ['Dr. Sandeep Agarwal (Pain Management)', 'Dr. Priyanka Singh (Hematology)', 'Dr. Arvind Kumar (Otolaryngology)'],
+                'Manipal Hospital': ['Dr. Ravi Shankar (Cardiology)', 'Dr. Lakshmi Iyer (Neurology)', 'Dr. Suresh Babu (Orthopedics)'],
+                'Apollo Hospital': ['Dr. Meenakshi Rao (Oncology)', 'Dr. Vijay Kumar (Pediatrics)', 'Dr. Anitha Reddy (Gynecology)'],
+                'Fortis Hospital': ['Dr. Rajan Gupta (Urology)', 'Dr. Priya Sharma (Dermatology)', 'Dr. Manoj Singh (Psychiatry)'],
+                'Columbia Asia Hospital': ['Dr. Arjun Nair (Endocrinology)', 'Dr. Kavitha Menon (Ophthalmology)', 'Dr. Sandeep Rao (ENT)'],
+                'K R Hospital': ['Dr. Nandita Kumar (Radiology)', 'Dr. Prakash Hegde (Surgery)', 'Dr. Shobha Desai (Internal Medicine)'],
+                'JSS Hospital': ['Dr. Ravi Kumar (Nephrology)', 'Dr. Meera Iyer (Pulmonology)', 'Dr. Vijay Singh (Rheumatology)'],
+                'KMC Hospital': ['Dr. Anjali Rao (Gastroenterology)', 'Dr. Suresh Kumar (Pathology)', 'Dr. Priya Jain (Emergency Medicine)'],
+                'Unity Health Complex': ['Dr. Vikram Sharma (Sports Medicine)', 'Dr. Neha Patel (Trauma Surgery)', 'Dr. Rohit Kumar (Vascular Surgery)'],
+                'A J Hospital': ['Dr. Madhavi Singh (Critical Care)', 'Dr. Sanjay Rao (Palliative Care)', 'Dr. Ritu Sharma (Addiction Medicine)'],
+                'HCG NMR Cancer Centre': ['Dr. Prakash Agarwal (Family Medicine)', 'Dr. Sneha Kumar (Anesthesiology)', 'Dr. Abhay Singh (Plastic Surgery)'],
+                'Sanjay Gandhi Hospital': ['Dr. Rohini Patel (Obstetrics)', 'Dr. Mahesh Kumar (Infectious Disease)', 'Dr. Kiran Sharma (Thoracic Surgery)'],
+                'SDMHospital': ['Dr. Sandeep Rao (Pain Management)', 'Dr. Priyanka Kumar (Hematology)', 'Dr. Arvind Sharma (Otolaryngology)'],
+                'Apollo Hospitals': ['Dr. Ravi Gupta (Cardiology)', 'Dr. Lakshmi Sharma (Neurology)', 'Dr. Suresh Rao (Orthopedics)'],
+                'Global Health City': ['Dr. Meenakshi Kumar (Oncology)', 'Dr. Vijay Sharma (Pediatrics)', 'Dr. Anitha Singh (Gynecology)'],
+                'MIOT International': ['Dr. Rajan Rao (Urology)', 'Dr. Priya Kumar (Dermatology)', 'Dr. Manoj Patel (Psychiatry)'],
+                'G Kuppuswamy Naidu Memorial Hospital': ['Dr. Arjun Kumar (Endocrinology)', 'Dr. Kavitha Rao (Ophthalmology)', 'Dr. Sandeep Singh (ENT)'],
+                'PSG Hospitals': ['Dr. Nandita Sharma (Radiology)', 'Dr. Prakash Kumar (Surgery)', 'Dr. Shobha Rao (Internal Medicine)'],
+                'Sri Ramakrishna Hospital': ['Dr. Ravi Singh (Nephrology)', 'Dr. Meera Sharma (Pulmonology)', 'Dr. Vijay Rao (Rheumatology)'],
+                'Meenakshi Mission Hospital': ['Dr. Anjali Kumar (Gastroenterology)', 'Dr. Suresh Sharma (Pathology)', 'Dr. Priya Rao (Emergency Medicine)'],
+                'Apollo Speciality Hospital': ['Dr. Vikram Kumar (Sports Medicine)', 'Dr. Neha Sharma (Trauma Surgery)', 'Dr. Rohit Singh (Vascular Surgery)'],
+                'Velammal Medical College Hospital': ['Dr. Madhavi Rao (Critical Care)', 'Dr. Sanjay Kumar (Palliative Care)', 'Dr. Ritu Patel (Addiction Medicine)'],
+                'Kauvery Hospital': ['Dr. Prakash Sharma (Family Medicine)', 'Dr. Sneha Rao (Anesthesiology)', 'Dr. Abhay Kumar (Plastic Surgery)'],
+                'G V N Hospital': ['Dr. Rohini Kumar (Obstetrics)', 'Dr. Mahesh Sharma (Infectious Disease)', 'Dr. Kiran Singh (Thoracic Surgery)'],
+                'Dhanalakshmi Srinivasan Medical College': ['Dr. Sandeep Kumar (Pain Management)', 'Dr. Priyanka Sharma (Hematology)', 'Dr. Arvind Rao (Otolaryngology)'],
+                'All India Institute of Medical Sciences': ['Dr. Ravi Patel (Cardiology)', 'Dr. Lakshmi Kumar (Neurology)', 'Dr. Suresh Singh (Orthopedics)'],
+                'Max Super Speciality Hospital': ['Dr. Meenakshi Sharma (Oncology)', 'Dr. Vijay Rao (Pediatrics)', 'Dr. Anitha Kumar (Gynecology)'],
+                'Fortis Escorts Heart Institute': ['Dr. Rajan Kumar (Urology)', 'Dr. Priya Sharma (Dermatology)', 'Dr. Manoj Rao (Psychiatry)'],
+                'Rajiv Gandhi Cancer Institute': ['Dr. Arjun Sharma (Endocrinology)', 'Dr. Kavitha Kumar (Ophthalmology)', 'Dr. Sandeep Patel (ENT)'],
+                'Batra Hospital': ['Dr. Nandita Rao (Radiology)', 'Dr. Prakash Sharma (Surgery)', 'Dr. Shobha Kumar (Internal Medicine)'],
+                'Sir Ganga Ram Hospital': ['Dr. Ravi Rao (Nephrology)', 'Dr. Meera Kumar (Pulmonology)', 'Dr. Vijay Singh (Rheumatology)'],
+                'Indraprastha Apollo Hospital': ['Dr. Anjali Sharma (Gastroenterology)', 'Dr. Suresh Kumar (Pathology)', 'Dr. Priya Singh (Emergency Medicine)'],
+                'Medanta - The Medicity': ['Dr. Vikram Sharma (Sports Medicine)', 'Dr. Neha Kumar (Trauma Surgery)', 'Dr. Rohit Rao (Vascular Surgery)'],
+                'BLK Super Speciality Hospital': ['Dr. Madhavi Kumar (Critical Care)', 'Dr. Sanjay Sharma (Palliative Care)', 'Dr. Ritu Singh (Addiction Medicine)'],
+                'Pushpawati Singhania Research Institute': ['Dr. Prakash Kumar (Family Medicine)', 'Dr. Sneha Sharma (Anesthesiology)', 'Dr. Abhay Rao (Plastic Surgery)'],
+                'Max Hospital': ['Dr. Rohini Sharma (Obstetrics)', 'Dr. Mahesh Kumar (Infectious Disease)', 'Dr. Kiran Patel (Thoracic Surgery)'],
+                'Primus Super Speciality Hospital': ['Dr. Sandeep Sharma (Pain Management)', 'Dr. Priyanka Kumar (Hematology)', 'Dr. Arvind Singh (Otolaryngology)'],
+                'Sahara Hospital': ['Dr. Ravi Kumar (Cardiology)', 'Dr. Lakshmi Sharma (Neurology)', 'Dr. Suresh Patel (Orthopedics)'],
+                'Medanta Lucknow': ['Dr. Meenakshi Rao (Oncology)', 'Dr. Vijay Kumar (Pediatrics)', 'Dr. Anitha Sharma (Gynecology)'],
+                'Apollo Medics Super Speciality Hospital': ['Dr. Rajan Sharma (Urology)', 'Dr. Priya Kumar (Dermatology)', 'Dr. Manoj Singh (Psychiatry)'],
+                'Rama Medical College Hospital': ['Dr. Arjun Kumar (Endocrinology)', 'Dr. Kavitha Sharma (Ophthalmology)', 'Dr. Sandeep Rao (ENT)'],
+                'Regency Hospital': ['Dr. Nandita Kumar (Radiology)', 'Dr. Prakash Rao (Surgery)', 'Dr. Shobha Sharma (Internal Medicine)'],
+                'Apollo Spectra Hospitals': ['Dr. Ravi Sharma (Nephrology)', 'Dr. Meera Rao (Pulmonology)', 'Dr. Vijay Kumar (Rheumatology)'],
+                'Pushpanjali Hospital': ['Dr. Anjali Kumar (Gastroenterology)', 'Dr. Suresh Sharma (Pathology)', 'Dr. Priya Patel (Emergency Medicine)'],
+                'Sarvodaya Hospital': ['Dr. Vikram Rao (Sports Medicine)', 'Dr. Neha Sharma (Trauma Surgery)', 'Dr. Rohit Kumar (Vascular Surgery)'],
+                'Global Rainbow Healthcare': ['Dr. Madhavi Sharma (Critical Care)', 'Dr. Sanjay Kumar (Palliative Care)', 'Dr. Ritu Rao (Addiction Medicine)'],
+                'Heritage Hospitals': ['Dr. Prakash Sharma (Family Medicine)', 'Dr. Sneha Kumar (Anesthesiology)', 'Dr. Abhay Singh (Plastic Surgery)'],
+                'Varanasi Hospital': ['Dr. Rohini Kumar (Obstetrics)', 'Dr. Mahesh Sharma (Infectious Disease)', 'Dr. Kiran Rao (Thoracic Surgery)'],
+                'Sir Sunder Lal Hospital': ['Dr. Sandeep Kumar (Pain Management)', 'Dr. Priyanka Sharma (Hematology)', 'Dr. Arvind Patel (Otolaryngology)']
+            }
+        };
+
+        // Populate states
+        const stateSelect = document.getElementById('state');
+        data.states.forEach(state => {
+            const option = document.createElement('option');
+            option.value = state;
+            option.textContent = state;
+            stateSelect.appendChild(option);
+        });
+
+        // Event listeners for cascading
+        stateSelect.addEventListener('change', function() {
+            const selectedState = this.value;
+            const districtSelect = document.getElementById('district');
+            const hospitalSelect = document.getElementById('hospital');
+            const doctorSelect = document.getElementById('doctor');
+
+            // Reset lower selects
+            districtSelect.innerHTML = '<option value="">Select District</option>';
+            hospitalSelect.innerHTML = '<option value="">Select Hospital</option>';
+            doctorSelect.innerHTML = '<option value="">Select Doctor</option>';
+            districtSelect.disabled = true;
+            hospitalSelect.disabled = true;
+            doctorSelect.disabled = true;
+
+            if (selectedState) {
+                data.districts[selectedState].forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district;
+                    option.textContent = district;
+                    districtSelect.appendChild(option);
+                });
+                districtSelect.disabled = false;
+            }
+        });
+
+        document.getElementById('district').addEventListener('change', function() {
+            const selectedDistrict = this.value;
+            const hospitalSelect = document.getElementById('hospital');
+            const doctorSelect = document.getElementById('doctor');
+
+            hospitalSelect.innerHTML = '<option value="">Select Hospital</option>';
+            doctorSelect.innerHTML = '<option value="">Select Doctor</option>';
+            hospitalSelect.disabled = true;
+            doctorSelect.disabled = true;
+
+            if (selectedDistrict) {
+                data.hospitals[selectedDistrict].forEach(hospital => {
+                    const option = document.createElement('option');
+                    option.value = hospital;
+                    option.textContent = hospital;
+                    hospitalSelect.appendChild(option);
+                });
+                hospitalSelect.disabled = false;
+            }
+        });
+
+        document.getElementById('hospital').addEventListener('change', function() {
+            const selectedHospital = this.value;
+            const doctorSelect = document.getElementById('doctor');
+
+            doctorSelect.innerHTML = '<option value="">Select Doctor</option>';
+            doctorSelect.disabled = true;
+
+            if (selectedHospital) {
+                data.doctors[selectedHospital].forEach(doctor => {
+                    const option = document.createElement('option');
+                    option.value = doctor;
+                    option.textContent = doctor;
+                    doctorSelect.appendChild(option);
+                });
+                doctorSelect.disabled = false;
+            }
+        });
+
+        // Form submission
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const state = document.getElementById('state').value;
+            const district = document.getElementById('district').value;
+            const hospital = document.getElementById('hospital').value;
+            const doctor = document.getElementById('doctor').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+
+            if (state && district && hospital && doctor && date && time) {
+                document.getElementById('appointment-form').style.display = 'none';
+                document.getElementById('confirmation').style.display = 'block';
+                document.getElementById('appointment-details').innerHTML = `
+                    <p><strong>State:</strong> ${state}</p>
+                    <p><strong>District:</strong> ${district}</p>
+                    <p><strong>Hospital:</strong> ${hospital}</p>
+                    <p><strong>Doctor:</strong> ${doctor}</p>
+                    <p><strong>Date:</strong> ${date}</p>
+                    <p><strong>Time:</strong> ${time}</p>
+                `;
+                console.log('Appointment booked:', { state, district, hospital, doctor, date, time });
+            }
+        });
+
+        function resetForm() {
+            document.getElementById('confirmation').style.display = 'none';
+            document.getElementById('appointment-form').style.display = 'block';
+            document.getElementById('booking-form').reset();
+            document.getElementById('district').disabled = true;
+            document.getElementById('hospital').disabled = true;
+            document.getElementById('doctor').disabled = true;
+        }
+
+        // Theme toggle (basic)
+        document.getElementById('theme-toggle').addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+            this.textContent = document.body.classList.contains('dark-theme') ? '☀️' : '🌙';
+        });
+    </script>
+</body>
+</html>

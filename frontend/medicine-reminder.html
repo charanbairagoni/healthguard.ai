@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Reminder - HealthGuard.ai</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">HealthGuard.ai</div>
+            <ul>
+                <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+<li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+<li><a href="nearby-hospitals.html" data-i18n="nav_nearby_hospitals">Nearby Hospitals</a></li>
+<li><a href="appointment.html" data-i18n="nav_appointment">Book Appointment</a></li>
+<li><a href="symptom-checker.html" data-i18n="nav_symptom_checker">Symptom Checker</a></li>
+<li><a href="medicine-reminder.html" data-i18n="nav_medicine_reminder">Medicine Reminder</a></li>
+<li><a href="wound-scanner.html" data-i18n="nav_wound_scanner">Wound Scanner</a></li>
+<li><a href="about.html" data-i18n="nav_about">About</a></li>
+<li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+
+
+            </ul>
+            <button id="theme-toggle">🌙</button>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Medicine Reminder</h1>
+        <p>Set and manage your medication reminders for better health compliance.</p>
+
+        <div class="medicine-reminder">
+            <div class="add-medicine">
+                <h2>Add New Medicine</h2>
+                <form id="medicine-form">
+                    <div class="form-group">
+                        <label for="medicine-name">Medicine Name</label>
+                        <input type="text" id="medicine-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="dosage">Dosage</label>
+                        <input type="text" id="dosage" placeholder="e.g., 500mg" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="frequency">Frequency</label>
+                        <select id="frequency" required>
+                            <option value="daily">Daily</option>
+                            <option value="twice-daily">Twice Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="as-needed">As Needed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reminder-time">Reminder Time</label>
+                        <input type="time" id="reminder-time" required>
+                    </div>
+                    <button type="submit" class="btn primary">Add Medicine</button>
+                </form>
+            </div>
+
+            <div class="medicines-list">
+                <h2>Your Medicines</h2>
+                <div id="medicines-container">
+                    <!-- Medicines will be loaded here -->
+                </div>
+            </div>
+
+            <div class="upcoming-reminders">
+                <h2>Upcoming Reminders</h2>
+                <div id="reminders-container">
+                    <!-- Reminders will be shown here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HealthGuard.ai. All rights reserved.</p>
+        <p><em>This is not a substitute for professional medical advice.</em></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Medicine reminder functionality
+        let medicines = JSON.parse(localStorage.getItem('medicines')) || [];
+
+        const medicineForm = document.getElementById('medicine-form');
+        const medicinesContainer = document.getElementById('medicines-container');
+        const remindersContainer = document.getElementById('reminders-container');
+
+        // Load medicines on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMedicines();
+            loadReminders();
+            checkReminders();
+        });
+
+        // Add medicine form submission
+        medicineForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const medicine = {
+                id: Date.now(),
+                name: document.getElementById('medicine-name').value,
+                dosage: document.getElementById('dosage').value,
+                frequency: document.getElementById('frequency').value,
+                reminderTime: document.getElementById('reminder-time').value,
+                addedDate: new Date().toISOString()
+            };
+
+            medicines.push(medicine);
+            localStorage.setItem('medicines', JSON.stringify(medicines));
+
+            medicineForm.reset();
+            loadMedicines();
+            loadReminders();
+
+            alert('Medicine added successfully!');
+        });
+
+        function loadMedicines() {
+            medicinesContainer.innerHTML = '';
+
+            if (medicines.length === 0) {
+                medicinesContainer.innerHTML = '<p>No medicines added yet.</p>';
+                return;
+            }
+
+            medicines.forEach(medicine => {
+                const medicineCard = document.createElement('div');
+                medicineCard.className = 'medicine-card';
+                medicineCard.innerHTML = `
+                    <div class="medicine-info">
+                        <h3>${medicine.name}</h3>
+                        <p>Dosage: ${medicine.dosage}</p>
+                        <p>Frequency: ${medicine.frequency}</p>
+                        <p>Reminder: ${medicine.reminderTime}</p>
+                    </div>
+                    <button class="btn secondary" onclick="deleteMedicine(${medicine.id})">Delete</button>
+                `;
+                medicinesContainer.appendChild(medicineCard);
+            });
+        }
+
+        function loadReminders() {
+            remindersContainer.innerHTML = '';
+
+            const today = new Date();
+            const upcomingReminders = [];
+
+            medicines.forEach(medicine => {
+                const [hours, minutes] = medicine.reminderTime.split(':');
+                const reminderTime = new Date(today);
+                reminderTime.setHours(hours, minutes, 0, 0);
+
+                if (reminderTime > today) {
+                    upcomingReminders.push({
+                        medicine: medicine,
+                        time: reminderTime
+                    });
+                }
+            });
+
+            upcomingReminders.sort((a, b) => a.time - b.time);
+
+            if (upcomingReminders.length === 0) {
+                remindersContainer.innerHTML = '<p>No upcoming reminders.</p>';
+                return;
+            }
+
+            upcomingReminders.forEach(reminder => {
+                const reminderCard = document.createElement('div');
+                reminderCard.className = 'reminder-card';
+                reminderCard.innerHTML = `
+                    <div class="reminder-info">
+                        <h3>${reminder.medicine.name}</h3>
+                        <p>Dosage: ${reminder.medicine.dosage}</p>
+                        <p>Time: ${reminder.time.toLocaleTimeString()}</p>
+                    </div>
+                    <button class="btn primary" onclick="markAsTaken(${reminder.medicine.id})">Mark as Taken</button>
+                `;
+                remindersContainer.appendChild(reminderCard);
+            });
+        }
+
+        function deleteMedicine(id) {
+            if (confirm('Are you sure you want to delete this medicine?')) {
+                medicines = medicines.filter(med => med.id !== id);
+                localStorage.setItem('medicines', JSON.stringify(medicines));
+                loadMedicines();
+                loadReminders();
+            }
+        }
+
+        function markAsTaken(id) {
+            // In a real app, this would update the medicine's taken status
+            alert('Medicine marked as taken!');
+            // For now, just refresh the reminders
+            loadReminders();
+        }
+
+        function checkReminders() {
+            // Check for reminders every minute
+            setInterval(() => {
+                const now = new Date();
+                medicines.forEach(medicine => {
+                    const [hours, minutes] = medicine.reminderTime.split(':');
+                    const reminderTime = new Date();
+                    reminderTime.setHours(hours, minutes, 0, 0);
+
+                    // Check if it's time for reminder (within 1 minute)
+                    if (Math.abs(now - reminderTime) < 60000) {
+                        if (Notification.permission === 'granted') {
+                            new Notification(`Medicine Reminder: ${medicine.name}`, {
+                                body: `Time to take ${medicine.dosage} of ${medicine.name}`,
+                                icon: '/favicon.ico'
+                            });
+                        } else if (Notification.permission !== 'denied') {
+                            Notification.requestPermission();
+                        }
+                        // Browser alert as fallback
+                        alert(`Medicine Reminder: Time to take ${medicine.name} (${medicine.dosage})`);
+                    }
+                });
+            }, 60000); // Check every minute
+        }
+
+        // Request notification permission on page load
+        if ('Notification' in window) {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html>

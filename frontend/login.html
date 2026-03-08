@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - HealthGuard.ai</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-bg">
+            <div class="bg-text">HealthGuard.ai</div>
+        </div>
+        <div class="login-form">
+            <h1>Welcome Back</h1>
+            <p>Sign in to your HealthGuard.ai account</p>
+
+            <div id="phone-step">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="+1 (555) 123-4567" required>
+                <button id="send-otp" class="btn primary full-width">Send OTP</button>
+            </div>
+
+            <div id="otp-step" style="display: none;">
+                <label for="otp">Enter OTP</label>
+                <input type="text" id="otp" placeholder="Enter 6-digit code" maxlength="6" required>
+                <button id="verify-otp" class="btn primary full-width">Verify & Login</button>
+                <button id="change-phone" class="btn outline full-width">Change Phone Number</button>
+            </div>
+
+            <div class="signup-link">
+                <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Login functionality
+        const phoneStep = document.getElementById('phone-step');
+        const otpStep = document.getElementById('otp-step');
+        const sendOtpBtn = document.getElementById('send-otp');
+        const verifyOtpBtn = document.getElementById('verify-otp');
+        const changePhoneBtn = document.getElementById('change-phone');
+        const phoneInput = document.getElementById('phone');
+        const otpInput = document.getElementById('otp');
+
+        sendOtpBtn.addEventListener('click', () => {
+            const phone = phoneInput.value.trim();
+            if (phone) {
+                // Placeholder for sending OTP
+                alert(`OTP sent to ${phone}`);
+                phoneStep.style.display = 'none';
+                otpStep.style.display = 'block';
+            } else {
+                alert('Please enter a valid phone number');
+            }
+        });
+
+        verifyOtpBtn.addEventListener('click', () => {
+            const otp = otpInput.value.trim();
+            if (otp.length === 6) {
+                // Placeholder for OTP verification
+                alert('Login successful!');
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Please enter a valid 6-digit OTP');
+            }
+        });
+
+        changePhoneBtn.addEventListener('click', () => {
+            otpStep.style.display = 'none';
+            phoneStep.style.display = 'block';
+            otpInput.value = '';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker - HealthGuard.ai</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">HealthGuard.ai</div>
+            <ul>
+               <li><a href="#home" data-i18n="nav_home">Home</a></li>
+<li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+<li><a href="nearby-hospitals.html" data-i18n="nav_nearby_hospitals">Nearby Hospitals</a></li>
+<li><a href="appointment.html" data-i18n="nav_appointment">Book Appointment</a></li>
+<li><a href="symptom-checker.html" data-i18n="nav_symptom_checker">Symptom Checker</a></li>
+<li><a href="medicine-reminder.html" data-i18n="nav_medicine_reminder">Medicine Reminder</a></li>
+<li><a href="wound-scanner.html" data-i18n="nav_wound_scanner">Wound Scanner</a></li>
+<li><a href="about.html" data-i18n="nav_about">About</a></li>
+<li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+
+
+            </ul>
+            <button id="theme-toggle">🌙</button>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>AI Symptom Checker</h1>
+        <p>Enter your symptoms to get possible disease predictions and health recommendations.</p>
+
+        <div class="symptom-checker">
+            <div class="symptom-input">
+                <h2>Select Your Symptoms</h2>
+                <div class="symptom-list">
+                    <label><input type="checkbox" value="fever"> Fever</label>
+                    <label><input type="checkbox" value="headache"> Headache</label>
+                    <label><input type="checkbox" value="cough"> Cough</label>
+                    <label><input type="checkbox" value="fatigue"> Fatigue</label>
+                    <label><input type="checkbox" value="nausea"> Nausea</label>
+                    <label><input type="checkbox" value="chest_pain"> Chest Pain</label>
+                    <label><input type="checkbox" value="shortness_breath"> Shortness of Breath</label>
+                    <label><input type="checkbox" value="dizziness"> Dizziness</label>
+                    <label><input type="checkbox" value="sore_throat"> Sore Throat</label>
+                    <label><input type="checkbox" value="body_aches"> Body Aches</label>
+                </div>
+                <button id="analyze-btn" class="btn primary">Analyze Symptoms</button>
+            </div>
+
+            <div id="results" class="results" style="display: none;">
+                <h2>Analysis Results</h2>
+                <div id="possible-diseases">
+                    <h3>Possible Conditions:</h3>
+                    <ul id="diseases-list"></ul>
+                </div>
+                <div class="recommendations">
+                    <h3>Recommendations:</h3>
+                    <ul>
+                        <li>Consult a healthcare professional for accurate diagnosis</li>
+                        <li>Rest and stay hydrated</li>
+                        <li>Monitor your symptoms closely</li>
+                    </ul>
+                </div>
+                <div class="doctor-suggestions">
+                    <h3>Suggested Doctors:</h3>
+                    <div class="doctor-card">
+                        <h4>General Physician</h4>
+                        <p>For initial consultation</p>
+                        <button class="btn secondary">Find Doctor</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HealthGuard.ai. All rights reserved.</p>
+        <p><em>This is not a substitute for professional medical advice.</em></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Symptom checker functionality
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const resultsDiv = document.getElementById('results');
+        const diseasesList = document.getElementById('diseases-list');
+
+        analyzeBtn.addEventListener('click', () => {
+            const checkedSymptoms = Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+
+            if (checkedSymptoms.length === 0) {
+                alert('Please select at least one symptom.');
+                return;
+            }
+
+            // Placeholder AI analysis
+            const possibleDiseases = analyzeSymptomsAI(checkedSymptoms);
+
+            diseasesList.innerHTML = '';
+            possibleDiseases.forEach(disease => {
+                const li = document.createElement('li');
+                li.textContent = `${disease.name} (${disease.confidence}% confidence)`;
+                diseasesList.appendChild(li);
+            });
+
+            resultsDiv.style.display = 'block';
+            resultsDiv.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function analyzeSymptomsAI(symptoms) {
+            // Placeholder AI logic - in real app, this would call an API
+            const diseases = [
+                { name: 'Common Cold', confidence: 75 },
+                { name: 'Flu', confidence: 60 },
+                { name: 'Allergies', confidence: 45 },
+                { name: 'COVID-19', confidence: 30 }
+            ];
+
+            // Simple logic based on symptoms
+            if (symptoms.includes('fever') && symptoms.includes('cough')) {
+                return diseases.slice(0, 2);
+            } else if (symptoms.includes('sore_throat') && symptoms.includes('body_aches')) {
+                return diseases.slice(1, 3);
+            } else {
+                return diseases.slice(0, 1);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - HealthGuard.ai</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">HealthGuard.ai</div>
+            <ul>
+               <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+<li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+<li><a href="nearby-hospitals.html" data-i18n="nav_nearby_hospitals">Nearby Hospitals</a></li>
+<li><a href="appointment.html" data-i18n="nav_appointment">Book Appointment</a></li>
+<li><a href="symptom-checker.html" data-i18n="nav_symptom_checker">Symptom Checker</a></li>
+<li><a href="medicine-reminder.html" data-i18n="nav_medicine_reminder">Medicine Reminder</a></li>
+<li><a href="wound-scanner.html" data-i18n="nav_wound_scanner">Wound Scanner</a></li>
+<li><a href="about.html" data-i18n="nav_about">About</a></li>
+<li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+
+
+            </ul>
+            <button id="theme-toggle">🌙</button>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Contact Us</h1>
+        <p>Get in touch with the HealthGuard.ai team. We're here to help!</p>
+
+        <div class="contact-content">
+            <div class="contact-form">
+                <h2>Send us a Message</h2>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="general">General Inquiry</option>
+                            <option value="support">Technical Support</option>
+                            <option value="feedback">Feedback</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="medical">Medical Question</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn primary">Send Message</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="icon">📧</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>support@healthguard.ai</p>
+                            <p>info@healthguard.ai</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📞</div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+1 (555) 123-4567</p>
+                            <p>Mon-Fri, 9AM-6PM EST</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📍</div>
+                        <div>
+                            <h3>Address</h3>
+                            <p>123 Health Tech Plaza</p>
+                            <p>San Francisco, CA 94105</p>
+                            <p>United States</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">🕒</div>
+                        <div>
+                            <h3>Business Hours</h3>
+                            <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                            <p>Saturday: 10:00 AM - 4:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-media">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link">📘 Facebook</a>
+                        <a href="#" class="social-link">🐦 Twitter</a>
+                        <a href="#" class="social-link">📷 Instagram</a>
+                        <a href="#" class="social-link">💼 LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <h3>Is HealthGuard.ai free to use?</h3>
+                    <p>Yes, basic features are free. Premium features may require a subscription.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>How accurate is the AI symptom checker?</h3>
+                    <p>Our AI provides general insights but is not a substitute for professional medical diagnosis.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Is my health data secure?</h3>
+                    <p>Yes, we use industry-standard encryption and comply with HIPAA regulations.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Can I export my health data?</h3>
+                    <p>Yes, you can export your data in standard formats for personal records.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HealthGuard.ai. All rights reserved.</p>
+        <p><em>This is not a substitute for professional medical advice.</em></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Contact form functionality
+        const contactForm = document.getElementById('contact-form');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            // In a real application, this would send the data to a server
+            console.log('Contact form submitted:', formData);
+
+            alert('Thank you for your message! We\'ll get back to you within 24 hours.');
+
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>

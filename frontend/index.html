@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HealthGuard.ai - Your AI Health Protection System</title>
+
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+<!-- Language Selection Overlay -->
+<div id="language-overlay" class="language-overlay">
+    <div class="language-selector">
+
+        <div class="language-header">
+            <h1 data-i18n="choose_language">Choose Your Language</h1>
+            <p data-i18n="language_description">Select your preferred language to continue</p>
+        </div>
+
+        <div class="language-options">
+
+            <button class="language-btn" data-lang="en">
+                <span class="flag">🇺🇸</span>
+                <span data-i18n="english">English</span>
+            </button>
+
+            <button class="language-btn" data-lang="hi">
+                <span class="flag">🇮🇳</span>
+                <span data-i18n="hindi">हिन्दी</span>
+            </button>
+
+            <button class="language-btn" data-lang="te">
+                <span class="flag">🇮🇳</span>
+                <span data-i18n="telugu">తెలుగు</span>
+            </button>
+
+        </div>
+
+    </div>
+</div>
+
+<!-- HEADER -->
+<header>
+
+<nav>
+
+<div class="logo">HealthGuard.ai</div>
+
+<ul class="nav-links">
+
+<li><a href="index.html" data-i18n="nav_home">Home</a></li>
+<li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+<li><a href="nearby-hospitals.html" data-i18n="nav_nearby_hospitals">Nearby Hospitals</a></li>
+<li><a href="appointment.html" data-i18n="nav_appointment">Book Appointment</a></li>
+<li><a href="symptom-checker.html" data-i18n="nav_symptom_checker">Symptom Checker</a></li>
+<li><a href="medicine-reminder.html" data-i18n="nav_medicine_reminder">Medicine Reminder</a></li>
+<li><a href="wound-scanner.html" data-i18n="nav_wound_scanner">Wound Scanner</a></li>
+<li><a href="about.html" data-i18n="nav_about">About</a></li>
+<li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+
+
+</ul>
+
+<div class="nav-actions">
+
+<button id="theme-toggle" aria-label="Toggle Theme">🌙</button>
+
+<button id="language-switcher" class="language-switcher-btn" aria-label="Change Language">🌐</button>
+
+<a href="login.html" class="login-btn" data-i18n="login">Login</a>
+
+</div>
+
+</nav>
+
+</header>
+
+<!-- MAIN -->
+<main>
+
+<!-- HERO SECTION -->
+<section id="hero">
+
+<div class="hero-content">
+
+<h1 data-i18n="hero_title">
+HealthGuard.ai – Your AI Health Protection System
+</h1>
+
+<p data-i18n="hero_description">
+HealthGuard.ai helps people manage their health with AI-powered tools including symptom analysis,
+medicine reminders, disease prediction, wound scanning, prescription reading, and nearby hospital recommendations.
+</p>
+
+<div class="cta-buttons">
+
+<a href="symptom-checker.html" class="btn primary" data-i18n="try_symptom_checker">
+Try Symptom Checker
+</a>
+
+<a href="prescription-reader.html" class="btn secondary" data-i18n="upload_prescription">
+Upload Prescription
+</a>
+
+<a href="medicine-reminder.html" class="btn outline" data-i18n="set_medicine_reminder">
+Set Medicine Reminder
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-bg">
+<div class="bg-text">HealthGuard.ai</div>
+</div>
+
+</section>
+
+<!-- STATS SECTION -->
+<section id="highlights">
+
+<div class="highlights-container">
+
+<div class="highlight-card">
+<div class="highlight-icon">👥</div>
+<div class="highlight-number" data-target="2500000">0</div>
+<div class="highlight-label" data-i18n="active_users">Active Users</div>
+<div class="highlight-desc">People trusting HealthGuard.ai</div>
+</div>
+
+<div class="highlight-card">
+<div class="highlight-icon">❤️</div>
+<div class="highlight-number" data-target="95">0</div>
+<div class="highlight-label" data-i18n="accuracy_rate">Accuracy Rate (%)</div>
+<div class="highlight-desc">Lives saved through early detection</div>
+</div>
+
+<div class="highlight-card">
+<div class="highlight-icon">📱</div>
+<div class="highlight-number" data-target="1000000">0</div>
+<div class="highlight-label" data-i18n="app_downloads">App Downloads</div>
+<div class="highlight-desc">Available on all platforms</div>
+</div>
+
+<div class="highlight-card">
+<div class="highlight-icon">🏥</div>
+<div class="highlight-number" data-target="500">0</div>
+<div class="highlight-label" data-i18n="partner_hospitals">Partner Hospitals</div>
+<div class="highlight-desc">Connected healthcare network</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+
+<h2 data-i18n="features_title">Our AI-Powered Features</h2>
+
+<div class="features-grid">
+
+<div class="feature-card">
+<div class="icon">🔍</div>
+<h3 data-i18n="feature_symptom_checker">AI Symptom Checker</h3>
+<p data-i18n="feature_symptom_checker_desc">
+Analyze symptoms and get possible disease predictions
+</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">💊</div>
+<h3 data-i18n="feature_medicine_reminder">Medicine Reminder</h3>
+<p data-i18n="feature_medicine_reminder_desc">
+Set reminders for your medications
+</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">📄</div>
+<h3 data-i18n="feature_prescription_reader">Prescription Reader</h3>
+<p data-i18n="feature_prescription_reader_desc">
+Upload prescriptions and extract medicine details
+</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">📊</div>
+<h3 data-i18n="feature_health_risk">Health Risk Prediction</h3>
+<p data-i18n="feature_health_risk_desc">
+Predict health risks based on your data
+</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">🩹</div>
+<h3 data-i18n="feature_wound_scanner">Wound Scanner</h3>
+<p data-i18n="feature_wound_scanner_desc">
+Scan wounds for infection risk assessment
+</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">🏥</div>
+<h3 data-i18n="feature_nearby_hospitals">Nearby Hospitals</h3>
+<p data-i18n="feature_nearby_hospitals_desc">
+Find hospitals near you with ratings
+</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">🧘‍♀️</div>
+<h3>Yoga Recommendations</h3>
+<p>Get yoga postures for pain relief and wellness</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">🤖</div>
+<h3 data-i18n="feature_ai_chatbot">AI Health Chatbot</h3>
+<p data-i18n="feature_ai_chatbot_desc">
+Chat with AI for health advice
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- DOCTOR REVIEWS -->
+<section id="reviews">
+
+<h2 data-i18n="doctor_reviews">What Doctors Say</h2>
+
+<div class="reviews-grid">
+
+<div class="review-card">
+<p>
+"HealthGuard.ai is revolutionizing healthcare accessibility in India."
+</p>
+<h4>Dr. Devi Shetty</h4>
+<span>Narayana Health</span>
+</div>
+
+<div class="review-card">
+<p>
+"The medicine reminder feature is extremely useful for patient care."
+</p>
+<h4>Dr. Naresh Trehan</h4>
+<span>Medanta</span>
+</div>
+
+<div class="review-card">
+<p>
+"This system improves healthcare access especially in rural areas."
+</p>
+<h4>Dr. Prathap C Reddy</h4>
+<span>Apollo Hospitals</span>
+</div>
+
+<div class="review-card">
+<p>
+"The AI chatbot provides reliable preliminary health guidance."
+</p>
+<h4>Dr. Anupam Sibal</h4>
+<span>Apollo Hospitals</span>
+</div>
+
+<div class="review-card">
+<p>
+"HealthGuard.ai represents the future of healthcare technology."
+</p>
+<h4>Dr. Arvind Lal</h4>
+<span>Dr Lal PathLabs</span>
+</div>
+
+<div class="review-card">
+<p>
+"The risk prediction system helps in preventive healthcare."
+</p>
+<h4>Dr. Kiran Mazumdar-Shaw</h4>
+<span>Biocon</span>
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>&copy; 2026 HealthGuard.ai. All rights reserved.</p>
+
+</footer>
+
+<script src="translations.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

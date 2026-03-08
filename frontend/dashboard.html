@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - HealthGuard.ai</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">HealthGuard.ai</div>
+            <ul>
+              <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+<li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+<li><a href="nearby-hospitals.html" data-i18n="nav_nearby_hospitals">Nearby Hospitals</a></li>
+<li><a href="appointment.html" data-i18n="nav_appointment">Book Appointment</a></li>
+<li><a href="symptom-checker.html" data-i18n="nav_symptom_checker">Symptom Checker</a></li>
+<li><a href="medicine-reminder.html" data-i18n="nav_medicine_reminder">Medicine Reminder</a></li>
+<li><a href="wound-scanner.html" data-i18n="nav_wound_scanner">Wound Scanner</a></li>
+<li><a href="about.html" data-i18n="nav_about">About</a></li>
+<li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+
+            </ul>
+            <button id="theme-toggle">🌙</button>
+            <button id="language-switcher" class="language-switcher-btn">🌐</button>
+            <button onclick="logout()" class="login-btn" data-i18n="logout">Logout</button>
+        </nav>
+    </header>
+
+    <main class="dashboard">
+        <div class="container">
+            <h1>Your Health Dashboard</h1>
+
+            <div class="dashboard-grid">
+                <!-- Today's Medicines -->
+                <div class="dashboard-card">
+                    <h2>Today's Medicines</h2>
+                    <div class="medicines-list">
+                        <div class="medicine-item">
+                            <div class="medicine-info">
+                                <h3>Aspirin</h3>
+                                <p>8:00 AM</p>
+                            </div>
+                            <div class="status taken"></div>
+                        </div>
+                        <div class="medicine-item">
+                            <div class="medicine-info">
+                                <h3>Metformin</h3>
+                                <p>2:00 PM</p>
+                            </div>
+                            <div class="status pending"></div>
+                        </div>
+                        <div class="medicine-item">
+                            <div class="medicine-info">
+                                <h3>Lisinopril</h3>
+                                <p>8:00 PM</p>
+                            </div>
+                            <div class="status pending"></div>
+                        </div>
+                    </div>
+                    <a href="medicine-reminder.html" class="card-link">Manage Medicines →</a>
+                </div>
+
+                <!-- Health Risk -->
+                <div class="dashboard-card">
+                    <h2>Health Risk Assessment</h2>
+                    <canvas id="riskChart" width="200" height="200"></canvas>
+                    <div class="risk-info">
+                        <h3 class="risk-level">Low Risk</h3>
+                        <p>Overall Health Score: 85/100</p>
+                    </div>
+                    <a href="health-risk.html" class="card-link">View Details →</a>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dashboard-card">
+                    <h2>Quick Actions</h2>
+                    <div class="quick-actions">
+                        <a href="symptom-checker.html" class="action-btn">Check Symptoms</a>
+                        <a href="prescription-reader.html" class="action-btn">Upload Prescription</a>
+                        <a href="nearby-hospitals.html" class="action-btn">Find Hospitals</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health Trends -->
+            <div class="dashboard-card full-width">
+                <h2>Health Trends (Last 7 Days)</h2>
+                <canvas id="healthChart"></canvas>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="dashboard-card full-width">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <h3>Symptom check completed</h3>
+                            <p>2 hours ago</p>
+                        </div>
+                        <div class="activity-type symptom"></div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <h3>Prescription uploaded</h3>
+                            <p>1 day ago</p>
+                        </div>
+                        <div class="activity-type prescription"></div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <h3>Medicine reminder set</h3>
+                            <p>2 days ago</p>
+                        </div>
+                        <div class="activity-type reminder"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 HealthGuard.ai. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Dashboard charts
+        const riskCtx = document.getElementById('riskChart').getContext('2d');
+        const riskChart = new Chart(riskCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Low Risk', 'Medium Risk', 'High Risk'],
+                datasets: [{
+                    data: [60, 30, 10],
+                    backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        const healthCtx = document.getElementById('healthChart').getContext('2d');
+        const healthChart = new Chart(healthCtx, {
+            type: 'line',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    label: 'Blood Pressure',
+                    data: [120, 118, 122, 119, 121, 117, 120],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                }, {
+                    label: 'Heart Rate',
+                    data: [72, 75, 70, 73, 71, 74, 72],
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+
+        function logout() {
+            alert('Logged out successfully!');
+            window.location.href = 'index.html';
+        }
+    </script>
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
